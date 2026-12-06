@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kazi Learn – সবার জন্য বিনামূল্যে শেখা</title>
+<meta name="author" content="কাজি"><!-- Kazi Learn: তৈরি করেছেন কাজি -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c4dff'/%3E%3Cpath d='M20 14v36M20 33l22-19M28 30l18 20' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7ff;--card:#fff;--ink:#17204a;--mut:#5d6894;--line:#dfe5ff;--b:#2f56d8;--p:#7c4dff;--ok:#1f9d6b;--bad:#e0473f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1431;--card:#182150;--ink:#eef1ff;--mut:#a9b3dd;--line:#27346e;--b:#8aa4ff;--p:#b39bff}}
+:root[data-theme="dark"]{--bg:#0e1431;--card:#182150;--ink:#eef1ff;--mut:#a9b3dd;--line:#27346e;--b:#8aa4ff;--p:#b39bff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,var(--b),var(--p));color:#fff;padding:14px 14px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto 10px}
+.logo{font-size:1.5rem;font-weight:700}.logo small{display:block;font-size:.78rem;font-weight:400;opacity:.9}
+#th{font:inherit;background:#ffffff33;color:#fff;border:0;border-radius:20px;padding:6px 12px;cursor:pointer}
+.sb{max-width:720px;margin:0 auto;position:relative}
+#q{width:100%;font:inherit;padding:12px 14px;border:0;border-radius:12px;color:#17204a;background:#fff}
+#sr{display:none;max-width:720px;margin:6px auto 0;background:var(--card);color:var(--ink);border-radius:12px;overflow:hidden}
+#sr button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer}
+#sr small{color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;max-width:720px;margin:0 auto}
+nav button{font:inherit;font-weight:600;white-space:nowrap;padding:8px 14px;border:2px solid var(--b);background:var(--card);color:var(--b);border-radius:20px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--b);color:#fff}
+@media(prefers-color-scheme:dark){nav button[aria-selected=true]{color:#0e1431}}
+main{max-width:720px;margin:0 auto;padding:4px 14px 40px}
+section{display:none}section.on{display:block}
+h2{margin:8px 0}h3{margin:14px 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid button,.pick button{font:inherit;text-align:left;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer}
+.grid button:hover{border-color:var(--p)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pick button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+label{display:block;margin:8px 0;font-weight:600}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.p{display:inline-block;font:inherit;font-weight:600;padding:10px 18px;border:0;background:var(--b);color:#fff;border-radius:10px;cursor:pointer;text-decoration:none;margin-top:6px}
+@media(prefers-color-scheme:dark){.p{color:#0e1431}}
+.res{margin-top:10px;font-size:1.2rem;font-weight:700;color:var(--ok);min-height:1.5rem}
+.fm{border-top:1px solid var(--line);padding:10px 0}.fm b{color:var(--b)}.fm code{display:block;font-size:1.1rem;color:var(--p);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px}
+.q{font-size:2rem;text-align:center;font-weight:700;margin:12px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button,.mg button{font:inherit;font-size:1.2rem;padding:14px;border:2px solid var(--b);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mg button{font-size:1.8rem;padding:10px 0}
+.fc{border:2px dashed var(--p);border-radius:14px;padding:28px 10px;text-align:center;font-size:2rem;font-weight:700;cursor:pointer;min-height:130px;margin:10px 0}
+.fc small{display:block;font-size:.9rem;color:var(--mut);font-weight:400}
+.note{color:var(--mut);font-size:.92rem}
+</style></head><body>
+<header><div class="top"><div class="logo" style="display:flex;gap:10px;align-items:center"><svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="Kazi Learn লোগো"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M20 14v36M20 33l22-19M28 30l18 20" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="49" cy="15" r="5" fill="#ffc933"/></svg><div>Kazi Learn<small>সবার জন্য বিনামূল্যে শেখা</small></div></div><button id="th" aria-label="থিম বদলাও">🌓</button></div>
+<div class="sb"><input id="q" type="search" placeholder="খোঁজো: সূত্র, ক্যালকুলেটর, বিজ্ঞান, গেম, শব্দ..." aria-label="খোঁজো" autocomplete="off"></div></header>
+<div id="sr"></div>
+<nav id="nv" role="tablist"></nav>
+<main>
+<section id="home" class="on">
+<div class="box"><h2>স্বাগতম! 👋</h2><p>এখানে সবাই বিনামূল্যে শিখতে পারে। কোনো লগইন নেই, কোনো টাকা লাগে না, কোনো বিজ্ঞাপন নেই। সব কিছু তোমার ফোনেই চলে।</p></div>
+<div class="grid" id="hc"></div>
+<div class="box" style="margin-top:12px"><h3 style="margin-top:0">💡 আজকের তথ্য</h3><div id="fact"></div></div>
+<p class="note">এটি প্রথম সংস্করণ। নতুন বিষয় ধাপে ধাপে যোগ হবে।</p></section>
+
+<section id="coach"><h2>কাজি কোচিং</h2><p class="note">বিষয় বেছে পড়ো। সব নোট সহজ ভাষায় লেখা।</p><div id="co"></div></section>
+<section id="calc"><h2>ক্যালকুলেটর</h2><div class="grid" id="cl"></div><div class="box" id="cf" style="margin-top:12px"></div></section>
+<section id="math"><h2>গণিতের সূত্র</h2><div class="box" id="ml"></div></section>
+<section id="sci"><h2>বিজ্ঞান ও সাধারণ জ্ঞান</h2><div class="box" id="sl"></div></section>
+
+<section id="game"><h2>শেখার গেম</h2>
+<div class="pick" id="gp"></div>
+<label>কঠিনতা<select id="lv"><option value="1">সহজ</option><option value="2">মাঝারি</option><option value="3">কঠিন</option></select></label>
+<p class="note" id="gi"></p>
+<div class="box" id="gb"></div><button class="p" id="gs">খেলা শুরু / আবার শুরু</button></section>
+
+<section id="lang"><h2>ভাষা ও অনুবাদ</h2>
+<div class="box"><h3 style="margin-top:0">যেকোনো ভাষায় অনুবাদ</h3>
+<label>লেখো<textarea id="tx" rows="3" placeholder="এখানে লেখো..."></textarea></label>
+<label>কোন ভাষায়?<select id="tg"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="zh-CN">中文</option><option value="ja">日本語</option></select></label>
+<a class="p" id="tl" target="_blank" rel="noopener">অনুবাদ করো ↗</a>
+<p class="note">অনুবাদ Google Translate-এ নতুন ট্যাবে খুলবে, যা বিনামূল্যে।</p></div>
+<div class="box"><h3 style="margin-top:0">শব্দ শেখো</h3>
+<select id="ls" aria-label="ভাষা"></select>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="কার্ড উল্টাও"></div>
+<div class="row"><button class="p" id="sp">🔊 শোনো</button><button class="p" id="nx">পরের শব্দ</button></div></div></section>
+</main>
+<footer style="text-align:center;padding:10px 14px 34px;color:var(--mut)"><b style="color:var(--b)">Kazi Learn</b><br>Created by Kazi · সবার জন্য বিনামূল্যে</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],F=x=>+(+x).toFixed(4);
+const T=[["home","🏠 হোম"],["coach","📖 কোচিং"],["calc","🧮 ক্যালকুলেটর"],["math","📐 গণিত"],["sci","🔬 বিজ্ঞান"],["game","🎮 গেম"],["lang","🌍 ভাষা"]];
+$("#nv").innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]=="home"}">${t[1]}</button>`).join("");
+function go(t){$$("#nv button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==t));$$("section").forEach(s=>s.classList.toggle("on",s.id==t));scrollTo(0,0)}
+$$("#nv button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("#hc").innerHTML=T.slice(1).map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$$("#hc button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+
+/* ক্যালকুলেটর */
+const L=["মিটার","কিমি","সেমি","মাইল","ফুট","ইঞ্চি"],LV=[1,1000,.01,1609.34,.3048,.0254],W=["কেজি","গ্রাম","পাউন্ড","টন"],WV=[1,.001,.45359,1000],TP=["সেলসিয়াস","ফারেনহাইট","কেলভিন"];
+const C=[
+{n:"সাধারণ হিসাব (Calculator)",f:[["হিসাব লিখো (+ − × ÷ %)","12*(3+4)/2","text"]],r:v=>{const s=v[0].replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(/[^0-9+\-*/.()% ]/.test(s))throw 0;return"= "+F(Function('"use strict";return('+s.replace(/(\d+(\.\d+)?)%/g,"($1/100)")+')')())}},
+{n:"শতকরা (Percentage)",f:[["সংখ্যা",200],["শতকরা %",15]],r:v=>`${v[0]} এর ${v[1]}% = ${F(v[0]*v[1]/100)}`},
+{n:"বয়স (Age)",f:[["জন্মতারিখ","2010-01-01","date"]],r:v=>{const d=new Date(v[0]),n=new Date();if(isNaN(d)||d>n)throw 0;let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),k=n.getDate()-d.getDate();if(k<0){m--;k+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}return`${y} বছর ${m} মাস ${k} দিন`}},
+{n:"সরল সুদ (Simple Interest)",f:[["আসল",10000],["সুদের হার % (বছরে)",5],["সময় (বছর)",3]],r:v=>{const i=v[0]*v[1]*v[2]/100;return`সুদ = ${F(i)}, মোট = ${F(v[0]+i)}`}},
+{n:"চক্রবৃদ্ধি সুদ (Compound)",f:[["আসল",10000],["সুদের হার %",5],["সময় (বছর)",3]],r:v=>{const a=v[0]*Math.pow(1+v[1]/100,v[2]);return`সুদ = ${F(a-v[0])}, মোট = ${F(a)}`}},
+{n:"লাভ-ক্ষতি (Profit Loss)",f:[["ক্রয়মূল্য",500],["বিক্রয়মূল্য",600]],r:v=>{const d=v[1]-v[0];return`${d>=0?"লাভ":"ক্ষতি"} = ${F(Math.abs(d))} (${F(Math.abs(d)/v[0]*100)}%)`}},
+{n:"ছাড় (Discount)",f:[["দাম",1000],["ছাড় %",20]],r:v=>`ছাড় = ${F(v[0]*v[1]/100)}, দিতে হবে = ${F(v[0]*(1-v[1]/100))}`},
+{n:"GST / ভ্যাট",f:[["মূল দাম",1000],["হার %",15]],r:v=>`কর = ${F(v[0]*v[1]/100)}, মোট = ${F(v[0]*(1+v[1]/100))}`},
+{n:"কিস্তি (EMI)",f:[["ঋণ",100000],["বার্ষিক সুদ %",10],["মাস",12]],r:v=>{const r=v[1]/1200,n=v[2],e=r?v[0]*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):v[0]/n;return`মাসিক কিস্তি = ${F(e)}, মোট = ${F(e*n)}`}},
+{n:"গড় (Average)",f:[["সংখ্যা (কমা দিয়ে)","10, 20, 30","text"]],r:v=>{const a=v[0].split(",").map(Number);if(a.some(isNaN))throw 0;const s=a.reduce((x,y)=>x+y,0);return`যোগফল = ${F(s)}, গড় = ${F(s/a.length)}`}},
+{n:"ক্ষেত্রফল (Area)",f:[["আকার","আয়তক্ষেত্র",["আয়তক্ষেত্র","ত্রিভুজ","বৃত্ত"]],["প্রথম মান (দৈর্ঘ্য/ভূমি/ব্যাসার্ধ)",5],["দ্বিতীয় মান (প্রস্থ/উচ্চতা)",3]],r:v=>`ক্ষেত্রফল = ${F(v[0]=="আয়তক্ষেত্র"?v[1]*v[2]:v[0]=="ত্রিভুজ"?v[1]*v[2]/2:Math.PI*v[1]*v[1])}`},
+{n:"দৈর্ঘ্য রূপান্তর (Length)",f:[["মান",1],["থেকে","কিমি",L],["এ","মিটার",L]],r:v=>`${v[0]} ${v[1]} = ${F(v[0]*LV[L.indexOf(v[1])]/LV[L.indexOf(v[2])])} ${v[2]}`},
+{n:"ওজন রূপান্তর (Weight)",f:[["মান",1],["থেকে","কেজি",W],["এ","গ্রাম",W]],r:v=>`${v[0]} ${v[1]} = ${F(v[0]*WV[W.indexOf(v[1])]/WV[W.indexOf(v[2])])} ${v[2]}`},
+{n:"তাপমাত্রা (Temperature)",f:[["মান",100],["থেকে","সেলসিয়াস",TP],["এ","ফারেনহাইট",TP]],r:v=>{const c=v[1]==TP[0]?v[0]:v[1]==TP[1]?(v[0]-32)*5/9:v[0]-273.15,o=v[2]==TP[0]?c:v[2]==TP[1]?c*9/5+32:c+273.15;return`${v[0]} ${v[1]} = ${F(o)} ${v[2]}`}}];
+$("#cl").innerHTML=C.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join("");
+$$("#cl button").forEach(b=>b.onclick=()=>showCalc(+b.dataset.i));
+function showCalc(i){const c=C[i];$("#cf").innerHTML=`<h3 style="margin-top:0">${c.n}</h3>`+c.f.map(f=>`<label>${f[0]}${Array.isArray(f[2])?`<select>${f[2].map(o=>`<option${o==f[1]?" selected":""}>${o}</option>`).join("")}</select>`:`<input value="${f[1]}" type="${f[2]||"number"}" step="any">`}</label>`).join("")+`<button class="p" id="cg">হিসাব করো</button><div class="res" id="cr" aria-live="polite"></div>`;
+$("#cg").onclick=()=>{const v=$$("#cf label").map(l=>{const e=l.querySelector("input,select");return e.type=="number"?parseFloat(e.value):e.value});let s;try{s=c.r(v)}catch(e){s=""}$("#cr").textContent=!s||/NaN|Infinity/.test(s)?"সঠিক মান দাও":s};
+$("#cf").scrollIntoView({behavior:"smooth"})}
+showCalc(0);
+
+/* কোচিং */
+const COACH=[["বাংলা",[["বিশেষ্য ও বিশেষণ","বিশেষ্য নামবাচক শব্দ, যেমন রহিম, ঢাকা, বই। বিশেষণ বিশেষ্যের গুণ বা অবস্থা বোঝায়, যেমন ভালো ছেলে, সুন্দর ফুল।"],["সন্ধি","দুটি ধ্বনির মিলনকে সন্ধি বলে। যেমন বিদ্যা + আলয় = বিদ্যালয়, নর + ইন্দ্র = নরেন্দ্র।"],["অনুচ্ছেদ লেখা","প্রথমে বিষয়ের পরিচয় দাও, তারপর মূল কথা, শেষে উপসংহার। বাক্য ছোট ও পরিষ্কার রাখো।"]]],
+["English",[["Parts of Speech","আট প্রকার: Noun (নাম), Pronoun (he, she), Verb (কাজ), Adjective (noun-এর গুণ), Adverb (verb-এর গুণ), Preposition (in, on), Conjunction (and, but), Interjection (Oh!)।"],["Tenses","Present: I eat. Past: I ate. Future: I will eat. প্রতিটির Simple, Continuous ও Perfect রূপ আছে।"],["Articles","a/an অনির্দিষ্ট, the নির্দিষ্ট। স্বরধ্বনির আগে an (an apple), ব্যঞ্জনধ্বনির আগে a (a book)।"]]],
+["গণিত",[["ভগ্নাংশ","ভগ্নাংশ = লব ÷ হর। যোগ-বিয়োগে আগে হর সমান করো: 1/2 + 1/3 = 3/6 + 2/6 = 5/6।"],["ল.সা.গু ও গ.সা.গু","গ.সা.গু হলো সবচেয়ে বড় সাধারণ গুণনীয়ক, ল.সা.গু হলো সবচেয়ে ছোট সাধারণ গুণিতক। ১২ ও ১৮ এর গ.সা.গু ৬, ল.সা.গু ৩৬।"],["অনুপাত","a:b মানে a ÷ b। ৫০০ টাকা ২:৩ অনুপাতে ভাগ করলে পাওয়া যায় ২০০ ও ৩০০ টাকা।"],["শতকরা","১০০ এর মধ্যে কত ভাগ। ২০০ এর ১৫% = ৩০।"]]],
+["বিজ্ঞান",[["কোষ","কোষ জীবের গঠনের একক। উদ্ভিদকোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট থাকে, প্রাণীকোষে থাকে না।"],["বল ও গতি","বল প্রয়োগে বস্তুর গতি বদলায়। নিউটনের প্রথম সূত্র: বাধা না পেলে স্থির বস্তু স্থির থাকে, আর গতিশীল বস্তু সমবেগে চলতে থাকে।"],["অম্ল ও ক্ষার","অম্ল নীল লিটমাসকে লাল করে, ক্ষার লাল লিটমাসকে নীল করে। লেবুর রস অম্ল, সাবান ক্ষারীয়।"]]],
+["ইতিহাস ও ভূগোল",[["মুক্তিযুদ্ধ","১৯৭১ সালের ২৬ মার্চ বাংলাদেশের স্বাধীনতা ঘোষণা হয় এবং ১৬ ডিসেম্বর বিজয় অর্জিত হয়।"],["মহাদেশ ও মহাসাগর","৭ মহাদেশ: এশিয়া, আফ্রিকা, ইউরোপ, উত্তর আমেরিকা, দক্ষিণ আমেরিকা, অস্ট্রেলিয়া/ওশেনিয়া, অ্যান্টার্কটিকা। ৫ মহাসাগর: প্রশান্ত, আটলান্টিক, ভারত, দক্ষিণ ও উত্তর।"]]],
+["কম্পিউটার",[["কম্পিউটারের অংশ","ইনপুট (কিবোর্ড, মাউস), প্রসেসিং (CPU), মেমোরি (RAM), আউটপুট (মনিটর, প্রিন্টার)।"],["ইন্টারনেট নিরাপত্তা","অপরিচিতকে ব্যক্তিগত তথ্য দিয়ো না, শক্ত পাসওয়ার্ড ব্যবহার করো, সন্দেহজনক লিংকে ক্লিক কোরো না।"],["HTML পরিচয়","HTML হলো ওয়েবপেজ বানানোর ভাষা। h1 ট্যাগ দিয়ে শিরোনাম আর p ট্যাগ দিয়ে অনুচ্ছেদ লেখা হয়।"]]]];
+$("#co").innerHTML=COACH.map((s,i)=>`<details class="box"${i==0?" open":""}><summary><b>${s[0]}</b></summary>${s[1].map(c=>`<div class="fm"><b>${c[0]}</b><div>${c[1]}</div></div>`).join("")}</details>`).join("");
+/* সূত্র */
+const M=[["আয়তক্ষেত্রের ক্ষেত্রফল","ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ","দৈর্ঘ্য ৮, প্রস্থ ৫ হলে ক্ষেত্রফল ৪০"],["বর্গের ক্ষেত্রফল","ক্ষেত্রফল = বাহু²","বাহু ৬ হলে ৩৬"],["ত্রিভুজের ক্ষেত্রফল","½ × ভূমি × উচ্চতা","ভূমি ১০, উচ্চতা ৬ হলে ৩০"],["বৃত্তের ক্ষেত্রফল","π × r²","r = ৭ হলে প্রায় ১৫৪"],["বৃত্তের পরিধি","২ × π × r","r = ৭ হলে প্রায় ৪৪"],["পিথাগোরাসের সূত্র","a² + b² = c²","বাহু ৩ ও ৪ হলে অতিভুজ ৫"],["(a + b)² সূত্র","a² + 2ab + b²","(3+2)² = 9 + 12 + 4 = 25"],["a² − b² সূত্র","(a + b)(a − b)","10² − 6² = 16 × 4 = 64"],["সরল সুদ","সুদ = (আসল × হার × সময়) ÷ ১০০","১০০০ টাকা, ৫%, ২ বছরে সুদ ১০০"],["শতকরা","(অংশ ÷ মোট) × ১০০","৫০ এর মধ্যে ১০ = ২০%"],["গতি","গতি = দূরত্ব ÷ সময়","১২০ কিমি, ২ ঘণ্টা হলে ৬০ কিমি/ঘণ্টা"],["ঘনকের আয়তন","আয়তন = বাহু³","বাহু ৩ হলে ২৭"],["গড়","গড় = সংখ্যার যোগফল ÷ সংখ্যার সংখ্যা","২, ৪, ৯ এর গড় ৫"]];
+$("#ml").innerHTML=M.map(m=>`<div class="fm"><b>${m[0]}</b><code>${m[1]}</code><span class="note">উদাহরণ: ${m[2]}</span></div>`).join("");
+
+/* বিজ্ঞান ও GK */
+const S=[["আলোর গতি","আলো এক সেকেন্ডে প্রায় ৩ লক্ষ কিলোমিটার যায়।"],["পানির সংকেত","পানি = H₂O, অর্থাৎ ২টি হাইড্রোজেন ও ১টি অক্সিজেন।"],["সালোকসংশ্লেষণ","উদ্ভিদ সূর্যের আলো, পানি ও CO₂ দিয়ে খাবার তৈরি করে ও অক্সিজেন ছাড়ে।"],["মাধ্যাকর্ষণ","পৃথিবী সবকিছুকে নিজের কেন্দ্রের দিকে টানে। এজন্য ওপরে ছুড়লে জিনিস নিচে পড়ে।"],["সৌরজগৎ","সূর্যকে ঘিরে ৮টি গ্রহ ঘোরে। সবচেয়ে বড় গ্রহ বৃহস্পতি।"],["মানবদেহ","প্রাপ্তবয়স্কের দেহে ২০৬টি হাড় থাকে। হৃদপিণ্ড সারা শরীরে রক্ত পাঠায়।"],["পানিচক্র","পানি বাষ্প হয়ে মেঘ হয়, তারপর বৃষ্টি হয়ে আবার মাটিতে ফেরে।"],["পদার্থের তিন অবস্থা","কঠিন, তরল ও গ্যাস। বরফ গললে পানি, ফুটলে বাষ্প।"],["মহাদেশ","পৃথিবীতে ৭টি মহাদেশ ও ৫টি মহাসাগর আছে।"],["বাংলাদেশ","রাজধানী ঢাকা। জাতীয় ফুল শাপলা, জাতীয় ফল কাঁঠাল।"],["শব্দ","শব্দ কম্পনের ফলে তৈরি হয় এবং বাতাসে প্রায় ৩৪০ মি/সে. বেগে চলে।"],["রক্তের কণিকা","লোহিত কণিকা অক্সিজেন বহন করে, শ্বেত কণিকা রোগের সঙ্গে লড়ে।"]];
+$("#sl").innerHTML=S.map(s=>`<div class="fm"><b>${s[0]}</b><div>${s[1]}</div></div>`).join("");
+$("#fact").textContent=S[new Date().getDate()%S.length].join(": ");
+
+/* ভাষা */
+const LG={en:["ইংরেজি","en-US",[["Hello","হ্যালো"],["Thank you","ধন্যবাদ"],["Water","পানি"],["Book","বই"],["Friend","বন্ধু"],["Good morning","শুভ সকাল"]]],
+ar:["আরবি","ar-SA",[["مرحبا","হ্যালো"],["شكرا","ধন্যবাদ"],["ماء","পানি"],["كتاب","বই"],["صديق","বন্ধু"],["صباح الخير","শুভ সকাল"]]],
+hi:["হিন্দি","hi-IN",[["नमस्ते","নমস্কার"],["धन्यवाद","ধন্যবাদ"],["पानी","পানি"],["किताब","বই"],["दोस्त","বন্ধু"],["सुप्रभात","শুভ সকাল"]]],
+es:["স্প্যানিশ","es-ES",[["Hola","হ্যালো"],["Gracias","ধন্যবাদ"],["Agua","পানি"],["Libro","বই"],["Amigo","বন্ধু"],["Buenos días","শুভ সকাল"]]],
+fr:["ফরাসি","fr-FR",[["Bonjour","হ্যালো"],["Merci","ধন্যবাদ"],["Eau","পানি"],["Livre","বই"],["Ami","বন্ধু"],["Bonne journée","শুভ দিন"]]],
+ja:["জাপানি","ja-JP",[["こんにちは","হ্যালো"],["ありがとう","ধন্যবাদ"],["水","পানি"],["本","বই"],["友達","বন্ধু"],["おはよう","শুভ সকাল"]]]};
+$("#ls").innerHTML=Object.keys(LG).map(k=>`<option value="${k}">${LG[k][0]}</option>`).join("");
+let ci=0,fl=!1;
+function card(){const k=$("#ls").value,w=LG[k][2][ci];$("#fc").dir=k=="ar"&&!fl?"rtl":"ltr";$("#fc").innerHTML=fl?`${w[1]}<small>বাংলা অর্থ</small>`:`${w[0]}<small>ট্যাপ করে অর্থ দেখো</small>`}
+const flip=()=>{fl=!fl;card()};$("#fc").onclick=flip;$("#fc").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();flip()}};
+$("#nx").onclick=()=>{ci=(ci+1)%6;fl=!1;card()};$("#ls").onchange=()=>{ci=0;fl=!1;card()};
+$("#sp").onclick=()=>{try{const k=$("#ls").value,u=new SpeechSynthesisUtterance(LG[k][2][ci][0]);u.lang=LG[k][1];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+card();
+const tl=()=>$("#tl").href="https://translate.google.com/?sl=auto&tl="+$("#tg").value+"&op=translate&text="+encodeURIComponent($("#tx").value);
+$("#tx").oninput=tl;$("#tg").onchange=tl;tl();
+
+/* গেম */
+let G="math",iv=null;
+const GI={math:"৩০ সেকেন্ডে যত পারো সঠিক উত্তর দাও। ভুল হলে ২ সেকেন্ড কমবে।",mem:"কার্ড উল্টে একই ছবির জোড়া মেলাও। যত কম চালে শেষ করবে, তত ভালো।",quiz:"প্রশ্ন পড়ে সঠিক উত্তর বেছে নাও। প্রতিটি সঠিক উত্তরে ১ নম্বর।"};
+const GN=[["math","🔢 গণিত চ্যালেঞ্জ"],["mem","🃏 মেমোরি ম্যাচ"],["quiz","❓ কুইজ"]];
+$("#gp").innerHTML=GN.map(g=>`<button data-g="${g[0]}" aria-pressed="${g[0]=="math"}">${g[1]}</button>`).join("");
+function pickG(g){G=g;$$("#gp button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g==g));$("#gi").textContent=GI[g];$("#gb").innerHTML=`<p class="note">"খেলা শুরু" চাপো।</p>`;clearInterval(iv)}
+$$("#gp button").forEach(b=>b.onclick=()=>pickG(b.dataset.g));pickG("math");
+$("#gs").onclick=()=>{clearInterval(iv);({math:gMath,mem:gMem,quiz:gQuiz})[G]()};
+const over=t=>{clearInterval(iv);$("#gb").innerHTML=`<div class="q">${t}</div>`};
+function gMath(){const mx=[10,20,50][$("#lv").value-1];let sc=0,t=30,ans;
+$("#gb").innerHTML=`<div class="row"><span>⏱ <b id="tm">30</b></span><span>স্কোর <b id="sc">0</b></span></div><div class="q" id="gq"></div><div class="opts" id="go"></div>`;
+const nq=()=>{const a=1+Math.floor(Math.random()*mx),b=1+Math.floor(Math.random()*mx),o=["+","−","×"][Math.floor(Math.random()*3)];ans=o=="+"?a+b:o=="−"?a-b:a*b;$("#gq").textContent=`${a} ${o} ${b}`;
+const s=new Set([ans]);while(s.size<4)s.add(ans+Math.floor(Math.random()*11)-5);
+$("#go").innerHTML="";[...s].sort(()=>Math.random()-.5).forEach(v=>{const x=document.createElement("button");x.textContent=v;x.onclick=()=>{if(v==ans){sc++;$("#sc").textContent=sc}else{t=Math.max(0,t-2);$("#tm").textContent=t}nq()};$("#go").appendChild(x)})};
+nq();iv=setInterval(()=>{t--;$("#tm").textContent=t;if(t<=0)over("সময় শেষ! স্কোর: "+sc)},1000)}
+function gMem(){const n=[4,6,8][$("#lv").value-1],E=["🐶","🐱","🐸","🦁","🐼","🐵","🐰","🐯"].slice(0,n),cd=[...E,...E].sort(()=>Math.random()-.5);let op=[],mv=0,m=0,lk=!1;
+$("#gb").innerHTML=`<div class="row"><span>চাল: <b id="mv">0</b></span></div><div class="mg" id="mg"></div>`;
+cd.forEach(e=>{const b=document.createElement("button");b.textContent="❓";b.setAttribute("aria-label","কার্ড");b.onclick=()=>{if(lk||b.disabled||op.includes(b))return;b.textContent=e;op.push(b);if(op.length==2){mv++;$("#mv").textContent=mv;lk=!0;const[x,y]=op;if(x.textContent==y.textContent){x.disabled=y.disabled=!0;op=[];lk=!1;if(++m==n)setTimeout(()=>over("🎉 শেষ! চাল: "+mv),500)}else setTimeout(()=>{x.textContent=y.textContent="❓";op=[];lk=!1},700)}};$("#mg").appendChild(b)})}
+const Z=[[["বাংলাদেশের রাজধানী কোনটি?",["ঢাকা","খুলনা","সিলেট"],0],["সূর্য কোন দিকে ওঠে?",["পশ্চিম","পূর্ব","উত্তর"],1],["সপ্তাহে কয়দিন?",["৫","৬","৭"],2]],
+[["পানির সংকেত কী?",["H₂O","CO₂","O₂"],0],["১২ × ১২ = ?",["১২৪","১৪৪","১৫৪"],1],["সবচেয়ে বড় মহাসাগর?",["আটলান্টিক","ভারত","প্রশান্ত"],2]],
+[["আলোর গতি প্রায় কত?",["৩ লক্ষ কিমি/সে.","৩০ হাজার কিমি/সে.","৩ হাজার কিমি/সে."],0],["√144 = ?",["১১","১২","১৪"],1],["প্রাপ্তবয়স্কের হাড় কয়টি?",["১০৬","১৫০","২০৬"],2]]];
+function gQuiz(){const qs=Z[$("#lv").value-1];let i=0,sc=0;
+const show=()=>{if(i>=qs.length)return over(`স্কোর: ${sc}/${qs.length}`);const q=qs[i];$("#gb").innerHTML=`<div class="note">প্রশ্ন ${i+1}/${qs.length}</div><div class="q" style="font-size:1.4rem">${q[0]}</div><div class="opts" id="go"></div><div class="res" id="fb"></div>`;
+q[1].forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{$$("#go button").forEach(x=>x.disabled=!0);if(j==q[2]){sc++;$("#fb").textContent="✅ সঠিক!"}else{$("#fb").style.color="var(--bad)";$("#fb").textContent="❌ সঠিক উত্তর: "+q[1][q[2]]}i++;setTimeout(show,1300)};$("#go").appendChild(b)})};show()}
+
+/* সার্চ */
+const X=[];COACH.forEach(s=>s[1].forEach(c=>X.push({t:c[0],k:"কোচিং: "+s[0],g:()=>go("coach")})));C.forEach((c,i)=>X.push({t:c.n,k:"ক্যালকুলেটর",g:()=>{go("calc");showCalc(i)}}));
+M.forEach(m=>X.push({t:m[0],k:"সূত্র: "+m[1],g:()=>go("math")}));
+S.forEach(s=>X.push({t:s[0],k:s[1],g:()=>go("sci")}));
+GN.forEach(g=>X.push({t:g[1],k:"গেম",g:()=>{go("game");pickG(g[0])}}));
+Object.keys(LG).forEach(k=>LG[k][2].forEach(w=>X.push({t:w[0]+" = "+w[1],k:LG[k][0]+" শব্দ",g:()=>{go("lang");$("#ls").value=k;ci=LG[k][2].indexOf(w);fl=!1;card()}})));
+$("#q").oninput=e=>{const q=e.target.value.trim().toLowerCase(),r=$("#sr");if(!q){r.style.display="none";return}
+const h=X.filter(x=>(x.t+" "+x.k).toLowerCase().includes(q)).slice(0,8);r.style.display="block";r.innerHTML="";
+if(!h.length){r.innerHTML=`<button>কিছু পাওয়া যায়নি। অন্য শব্দে চেষ্টা করো।</button>`;return}
+h.forEach(x=>{const b=document.createElement("button");b.innerHTML=`${x.t}<br><small>${x.k}</small>`;b.onclick=()=>{x.g();r.style.display="none";$("#q").value=""};r.appendChild(b)})};
+</script></body></html>
